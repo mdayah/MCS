@@ -665,27 +665,28 @@ END SUB
 DEFLNG A-Z
 SUB IncomeTax (Grs, FIT)
 	IF Payroll = "B" THEN t = 10 ELSE t = 5
-	Income = Grs - (VAL(Emp.Dep) * 11.54 * t)
+	Income = Grs - (VAL(Emp.Dep) * 1530 * t)
 	SELECT CASE Payroll
 	CASE "W"       '=============================WEEKLY==============
 		 SELECT CASE Emp.Mar
 		 CASE "S"  '---------SINGLE TAX RATES------------------------
 			  SELECT CASE Income
-			  CASE IS > 593800:  FIT = .386 * (Income - 116547)
-			  CASE IS > 274900:  FIT = .35 * (Income - 69391)
-			  CASE IS > 124700:  FIT = .3 * (Income - 36590)
-			  CASE IS > 57000:   FIT = .27 * (Income - 27367)
-			  CASE IS > 16400:   FIT = .15 * (Income - 5100)
+			  CASE IS > 617700:  FIT = 178225 + (.35 * (Income - 617700))
+			  CASE IS > 286000:  FIT = 68764 + (.33 * (Income - 286000))
+			  CASE IS > 131700:  FIT = 25560 + (.28 * (Income - 131700))
+			  CASE IS > 59200:   FIT = 7435 + (.25 * (Income - 59200))
+			  CASE IS > 18700:   FIT = 1360 + (.15 * (Income - 18700))
 			  CASE IS > 5100:    FIT = .1 * (Income - 5100)
 			  CASE ELSE:         FIT = 0
 			  END SELECT
 		 CASE "M"  '---------MARRIED TAX RATES-----------------------
 			  SELECT CASE Income
-			  CASE IS > 580900:  FIT = .386 * (Income - 147206)
-			  CASE IS > 329200:  FIT = .35 * (Income - 102597)
-			  CASE IS > 202300:  FIT = .3 * (Income - 64830)
-			  CASE IS > 96000:   FIT = .27 * (Income - 49556)
-			  CASE IS > 12400:   FIT = .15 * (Income - 12400)
+			  CASE IS > 627100:  FIT = 166158 + (.35 * (Income - 627100))
+			  CASE IS > 356800:  FIT = 76959 + (.33 * (Income - 356800))
+			  CASE IS > 227000:  FIT = 40615 + (.28 * (Income - 227000))
+			  CASE IS > 124500:  FIT = 14900 + (.25 * (Income - 124500))
+			  CASE IS > 42900:   FIT = 2750 + (.15 * (Income - 42900))
+			  CASE IS > 15400:   FIT = .1 * (Income - 15400)
 			  CASE ELSE:         FIT = 0
 			  END SELECT
 		 END SELECT
@@ -693,20 +694,22 @@ SUB IncomeTax (Grs, FIT)
 		 SELECT CASE Emp.Mar
 		 CASE "S"  '---------SINGLE TAX RATES------------------------
 			  SELECT CASE Income
-			  CASE IS > 1150000: FIT = .386 * (Income - 233080)
-			  CASE IS > 532300:  FIT = .35 * (Income - 138769)
-			  CASE IS > 239200:  FIT = .3 * (Income - 73180)
-			  CASE IS > 110400:  FIT = .27 * (Income - 54733)
-			  CASE IS > 10200:   FIT = .15 * (Income - 10200)
+			  CASE IS > 1235400: FIT = 356447 + (.35 * (Income - 1235400))
+			  CASE IS > 571900:  FIT = 137492 + (.33 * (Income - 571900))
+			  CASE IS > 263500:  FIT = 51140 + (.28 * (Income - 263500))
+			  CASE IS > 118500:  FIT = 14890 + (.25 * (Income - 118500))
+			  CASE IS > 37300:   FIT = 2710 + (.15 * (Income - 37300))
+			  CASE IS > 10200:   FIT = .1 * (Income - 10200)
 			  CASE ELSE:         FIT = 0
 			  END SELECT
 		 CASE "M"  '---------MARRIED TAX RATES-----------------------
 			  SELECT CASE Income
-			  CASE IS > 1161700: FIT = .386 * (Income - 294384)
-			  CASE IS > 658500:  FIT = .35 * (Income - 205174)
-			  CASE IS > 404600:  FIT = .3 * (Income - 129620)
-			  CASE IS > 191900:  FIT = .27 * (Income - 99067)
-			  CASE IS > 24800:   FIT = .15 * (Income - 24800)
+			  CASE IS > 1254200: FIT = 332311 + (.35 * (Income - 1254200))
+			  CASE IS > 713700:  FIT = 153946 + (.33 * (Income - 713700))
+			  CASE IS > 454000:  FIT = 81230 + (.28 * (Income - 454000))
+			  CASE IS > 249000:  FIT = 29980 + (.25 * (Income - 249000))
+			  CASE IS > 85800:   FIT = 5500 + (.15 * (Income - 85800))
+			  CASE IS > 30800:   FIT = .1 * (Income - 30800)
 			  CASE ELSE:         FIT = 0
 			  END SELECT
 		 END SELECT
@@ -1642,11 +1645,11 @@ SUB mprW2s ()
 			PRINT #11,
 			PRINT #11, TAB(5); RIGHT$(STR$(100000 + z), 5)
 			PRINT #11,
-			PRINT #11, TAB(5); TaxID; TAB(35); :   PRINT #11, USING "   ########,.##"; Emp.Ygr / 100; Emp.Yft / 100
+			PRINT #11, TAB(5); TaxID; TAB(40); :   PRINT #11, USING "   ########,.##"; Emp.Ygr / 100; Emp.Yft / 100
 			PRINT #11,
-			PRINT #11, TAB(5); Company; TAB(35); : PRINT #11, USING "   ########,.##"; Lwf / 100; Emp.Yfi / 100
+			PRINT #11, TAB(5); Company; TAB(40); : PRINT #11, USING "   ########,.##"; Lwf / 100; Emp.Yfi / 100
 			PRINT #11,
-			PRINT #11, TAB(5); Street; TAB(35); :  PRINT #11, USING "   ########,.##"; Emp.Ygr / 100; Emp.Ymd / 100
+			PRINT #11, TAB(5); Street; TAB(40); :  PRINT #11, USING "   ########,.##"; Emp.Ygr / 100; Emp.Ymd / 100
 			PRINT #11, TAB(5); Address
 			PRINT #11, TAB(5); City
 			PRINT #11,
@@ -1694,11 +1697,11 @@ SUB mprW2s ()
 	   PRINT #11,
 	   PRINT #11, TAB(5); "XXXXX"
 	   PRINT #11,
-	   PRINT #11, TAB(20); "X"; TAB(36); : PRINT #11, USING "   ########,.##"; Fgr / 100; Fft / 100
+	   PRINT #11, TAB(20); "X"; TAB(41); : PRINT #11, USING "   ########,.##"; Fgr / 100; Fft / 100
 	   PRINT #11,
-	   PRINT #11, TAB(36); :               PRINT #11, USING "   ########,.##"; Ffw / 100; Ffi / 100
+	   PRINT #11, TAB(41); :               PRINT #11, USING "   ########,.##"; Ffw / 100; Ffi / 100
 	   PRINT #11,
-	   PRINT #11, TAB(36); :               PRINT #11, USING "   ########,.##"; Fgr / 100; Fmd / 100
+	   PRINT #11, TAB(41); :               PRINT #11, USING "   ########,.##"; Fgr / 100; Fmd / 100
 	   PRINT #11,
 	   PRINT #11, TAB(5); : PRINT #11, USING "####"; z; : PRINT #11, TAB(15); TaxID
 	   PRINT #11,
@@ -1721,11 +1724,11 @@ w2s: PRINT #11, 'W-2 subtotal every 41 emplyees
 	 PRINT #11,
 	 PRINT #11, TAB(5); "TOTAL"
 	 PRINT #11,
-	 PRINT #11, TAB(5); TaxID; TAB(35); :   PRINT #11, USING "   ########,.##"; Lgr / 100; Lft / 100
+	 PRINT #11, TAB(5); TaxID; TAB(40); :   PRINT #11, USING "   ########,.##"; Lgr / 100; Lft / 100
 	 PRINT #11,
-	 PRINT #11, TAB(5); Company; TAB(35); : PRINT #11, USING "   ########,.##"; Lfw / 100; Lfi / 100
+	 PRINT #11, TAB(5); Company; TAB(40); : PRINT #11, USING "   ########,.##"; Lfw / 100; Lfi / 100
 	 PRINT #11,
-	 PRINT #11, TAB(5); Street; TAB(35); :  PRINT #11, USING "   ########,.##"; Lgr / 100; Lmd / 100
+	 PRINT #11, TAB(5); Street; TAB(40); :  PRINT #11, USING "   ########,.##"; Lgr / 100; Lmd / 100
 	 PRINT #11, TAB(5); Address
 	 PRINT #11, TAB(5); City
 	 PRINT #11,
@@ -1868,8 +1871,8 @@ SUB SocSecTax (Grs, FICA)
 	   EXIT SUB
 	END IF
 
-	WAGEmax = 8490000
-	FICAmax = 526380
+	WAGEmax = 8790000
+	FICAmax = 544980
 	SSECtax! = .062
 
 	IF Emp.Yfi >= FICAmax THEN
