@@ -25,6 +25,7 @@ DECLARE SUB mapChkMas ()
 DECLARE SUB mapVenMas ()
 DECLARE SUB mapInvDet ()
 DECLARE SUB mapInvSum ()
+DECLARE SUB mapSelInv ()
 DECLARE SUB mapChkDet ()
 DECLARE SUB mapRequir ()
 DECLARE SUB mapAging ()
@@ -175,12 +176,13 @@ REM $INCLUDE: '..\BI\Library.REC'
                           CASE 7: mapVenMas
                           CASE 8: mapInvDet
                           CASE 9: mapInvSum
-                          CASE 10: mapChkDet
-                          CASE 11: mapVenRpt
-                          CASE 12: mapAging
-                          CASE 13: mapRequir
-                          CASE 14: mapPurge
-                          CASE 15: mapVerify
+                          CASE 10: mapSelInv
+                          CASE 11: mapChkDet
+                          CASE 12: mapVenRpt
+                          CASE 13: mapAging
+                          CASE 14: mapRequir
+                          CASE 15: mapPurge
+                          CASE 16: mapVerify
                    END SELECT
               CASE 4
                   'AR_Files
@@ -279,7 +281,7 @@ MenuData: 'ออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออÛ
     DATA " Quarter Closing  ","Q",11
     DATA " Year Closing     ","Y",11
     
-    DATA "AP-Menu",19,15
+    DATA "AP-Menu",19,16
     DATA " New Invoice       ","N",20
     DATA " Edit Invoice      ","E",20
     DATA " Check Register    ","R",26
@@ -289,6 +291,7 @@ MenuData: 'ออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออÛ
     DATA " Vendors Master    ","V",20
     DATA " Invoice Detail    ","D",28
     DATA " Invoice Summary   ","S",28
+    DATA " Select InvOices   ","O",30
     DATA " List ChecKs       ","K",29
     DATA " List Vendors      ","L",20
     DATA " Aging Report      ","A",20

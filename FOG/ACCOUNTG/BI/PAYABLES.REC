@@ -54,6 +54,14 @@ TYPE InvIndex
      Ddt AS LONG
      Num AS INTEGER
 END TYPE
+TYPE InvStore
+     Sto AS STRING * 2
+     Ven AS INTEGER
+     Bdt AS LONG
+     Act AS STRING * 2
+     Amt AS STRING * 8
+     Num AS INTEGER
+END TYPE
 TYPE Checks
      Num AS STRING * 8
      Dat AS STRING * 10
