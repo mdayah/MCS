@@ -1328,7 +1328,7 @@ SUB mapInvNew ()
 	oDi = ""
 	oCr = ""
 	oNe = ""
-	GET #7, LOF(7) / LEN(Inv), Inv
+	IF LOF(7) / LEN(Inv) > 0 THEN GET #7, LOF(7) / LEN(Inv), Inv
 	InvNum = Inv.Num + 1
 	GET #7, InvNum, Inv
 	In = 1 + LOF(7) / LEN(Inv)
