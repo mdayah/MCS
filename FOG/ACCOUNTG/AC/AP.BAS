@@ -8,6 +8,7 @@ DECLARE FUNCTION VenFind (f$)
 DECLARE FUNCTION FindInv (n&)
 DECLARE FUNCTION InvOpen$ ()
 DECLARE FUNCTION RptDate (f$, t$)
+DECLARE FUNCTION PickSto (s$)
 
 DECLARE SUB AP_Files ()
 DECLARE SUB AccDist ()
@@ -48,6 +49,7 @@ DECLARE SUB HInvList (s$)
 DECLARE SUB HRegister (f$)
 DECLARE SUB HChecks (s$)
 DECLARE SUB HRequir (s$)
+DECLARE SUB HStoreInv (s$)
 DECLARE SUB HVendor (s$)
 DECLARE SUB HVenList (s$)
 
@@ -61,6 +63,7 @@ REM $INCLUDE: '..\BI\Payables.Rec'
 	DIM SHARED Vnx AS VenIndex
 	DIM SHARED Inv AS Invoices
 	DIM SHARED Inx AS InvIndex
+	DIM SHARED Ins AS InvStore
 	DIM SHARED Chk AS Checks
 	DIM SHARED Chx AS ChkIndex
 
@@ -606,6 +609,15 @@ SUB HRequir (s$)
 	 PRINT #11, "==================================  ========  ==========  ==========  ==========  =========  =========  =========  =========  =========  =========="
 END SUB
 
+SUB HStoreInv (s$)
+	Heading s$
+	PRINT #11, TAB(73); "PAYABLE INVOICES"
+	PRINT #11,
+	PRINT #11, "                                                                                      Invoice     Check"
+	PRINT #11, "            Store                           Vendor               Invoice  Reference     Date      Number              Account                 Amount   "
+	PRINT #11, "============================= ================================= ========= ========== ========== ========== ============================== ============="
+END SUB
+
 SUB HVendor (s$)
 	 Heading s$
 	 PRINT #11, TAB(69); " VENDORS ACCOUNT SUMMARY"
@@ -825,8 +837,8 @@ FUNCTION InvOpen$ ()
 	   NEXT
 	   IF n > 0 THEN
 		  PCOPY 0, 1
-		  b = 1: t = n: r = 6: n = 1: GOSUB O2
-O1:       GET #7, OpInv(n), Inv
+		  b = 1: t = n: r = 6: n = 1: GOSUB o2
+o1:       GET #7, OpInv(n), Inv
 		  COLOR 0, 7: LOCATE r, 3: PRINT USING "########³&³&³&"; Inv.Num; Inv.Ref; Inv.Bdt; Inv.Net;
 		  KeyPres n$
 		  COLOR 15, 4: LOCATE r, 3: PRINT USING "########³&³&³&"; Inv.Num; Inv.Ref; Inv.Bdt; Inv.Net;
@@ -837,16 +849,16 @@ O1:       GET #7, OpInv(n), Inv
 					  PCOPY 1, 0
 					  EXIT FUNCTION
 				 CASE CHR$(0) + "P" 'Dn
-					  IF n + 1 > t GOTO O1 ELSE n = n + 1
+					  IF n + 1 > t GOTO o1 ELSE n = n + 1
 					  IF r + 1 > 20 THEN CALL Scroll(3, 6, 43, 20, 1) ELSE r = r + 1
 				 CASE CHR$(0) + "H" 'Up
-					  IF n - 1 < 1 GOTO O1 ELSE n = n - 1
+					  IF n - 1 < 1 GOTO o1 ELSE n = n - 1
 					  IF r - 1 < 6 THEN CALL BkScroll(3, 6, 43, 20, 1) ELSE r = r - 1
 				 CASE ELSE
 					  PCOPY 1, 0
 					  EXIT FUNCTION
 		  END SELECT
-		  GOTO O1
+		  GOTO o1
 	   ELSE
 		  WinMssg "No Open Invoices"
 	   END IF
@@ -854,7 +866,7 @@ O1:       GET #7, OpInv(n), Inv
 	ELSE
 	   WinMssg "No Open Invoices"
 	END IF
-O2: COLOR 15, 4: LOCATE 5, 1: PRINT " ÉÍNUMBERÍÑREFERENCEÍÑÍDUE DATEÍÑÍAMOUNTÍ» "
+o2: COLOR 15, 4: LOCATE 5, 1: PRINT " ÉÍNUMBERÍÑREFERENCEÍÑÍDUE DATEÍÑÍAMOUNTÍ» "
 	FOR x = b TO t: GET #7, OpInv(x), Inv
 	PRINT USING " º########³&³&³&º "; Inv.Num; Inv.Ref; Inv.Bdt; Inv.Net
 	IF CSRLIN > 20 THEN EXIT FOR
@@ -1337,7 +1349,129 @@ SUB mapRequir ()
 	IF Confirm("Print Cash Requirements") THEN Require
 END SUB
 
-DEFINT A-K, M-Z
+DEFINT A-S, U-Z
+DEFDBL T
+SUB mapSelInv ()
+	StatLin "Print Select Vendor Invoices"
+	CALL MhDisplayByName(0, 0, "AP-Limit", e)
+	f$ = "          "
+	t$ = "          "
+	s$ = "00"
+	v$ = "ALL "
+11  EntryD 21, 43, e, b, f$: IF e THEN EXIT SUB ELSE IF b GOTO 11
+	IF f$ < "!" GOTO 11
+12  EntryD 22, 43, e, b, t$: IF e THEN EXIT SUB ELSE IF b GOTO 11
+	IF t$ < "!" GOTO 12
+
+13  EntryU 24, 43, 2, e, b, s$: IF e THEN EXIT SUB ELSE IF b GOTO 12
+	IF s$ = "00" THEN
+	   Sto.Nam = "ALL STORES"
+	ELSE
+	   IF VAL(s$) < 1 THEN IF WinStor GOTO 13 ELSE s$ = Sto.Num
+	   GET #12, VAL(s$), Sto
+	   IF Sto.Nam < "!" THEN GOTO 13
+	   s$ = Sto.Num
+	END IF
+	qPrint s$, 24, 43, 0, 1
+	qPrint Sto.Nam, 24, 46, 0, 1
+
+14  EntryU 26, 43, 4, e, b, v$: IF e THEN EXIT SUB ELSE IF b GOTO 13
+	IF v$ = "ALL " THEN
+	   Ven.Nam = "ALL VENDORS"
+	ELSE
+	   IF VAL(v$) < 1 THEN WinVen v$: IF Inv.Ven < "   1" THEN GOTO 14
+	   GET #2, VAL(v$), Ven: IF Ven.Nam < "!" THEN WinVen v$: GOTO 14
+	   v$ = Ven.Num
+	END IF
+
+	qPrint v$, 26, 43, 0, 1
+	qPrint Ven.Nam, 26, 48, 0, 1
+
+	IF Confirm("Print Invoice Report") THEN
+	   StatLin "Processing....Please wait"
+	   f& = VAL(RIGHT$(f$, 4) + LEFT$(f$, 2) + MID$(f$, 4, 2)) 'from date
+	   t& = VAL(RIGHT$(t$, 4) + LEFT$(t$, 2) + MID$(t$, 4, 2)) 'to date
+
+	   CLOSE #13: OPEN "Invoices.INS" FOR OUTPUT AS #13
+	   CLOSE #13: OPEN "Invoices.INS" FOR RANDOM SHARED AS #13 LEN = LEN(Ins)
+	   FOR x = 1 TO LOF(7) / LEN(Inv)
+		   GET #7, x, Inv
+		   IF v$ = "ALL " OR v$ = Inv.Ven THEN
+			  d& = VAL(RIGHT$(Inv.Bdt, 4) + LEFT$(Inv.Bdt, 2) + MID$(Inv.Bdt, 4, 2))
+			  IF d& >= f& AND d& <= t& THEN
+				 FOR a = 0 TO 24
+					 IF Inv.Act(a) > " 0" THEN
+						IF s$ = "00" OR s$ = Inv.Sto(a) THEN
+						   GET #1, VAL(Inv.Act(a)), Acc
+						   Ins.Sto = Inv.Sto(a)
+						   Ins.Ven = VAL(Inv.Ven)
+						   Ins.Bdt = VAL(RIGHT$(Inv.Bdt, 4) + LEFT$(Inv.Bdt, 2) + MID$(Inv.Bdt, 4, 2))
+						   Ins.Act = Inv.Act(a)
+						   Ins.Amt = Inv.Amt(a)
+						   Ins.Num = x
+						   PUT #13, , Ins
+						END IF
+					 ELSE
+						EXIT FOR
+					 END IF
+				 NEXT
+			  END IF
+		   END IF
+	   NEXT
+
+	   CLOSE : LOCATE 1
+	   PCOPY 0, 1
+	   SHELL "RPSORT /Q Invoices.INS Invoices.STO /F20 /+1:2 /+3:2I /+5:4F"
+	   PCOPY 1, 0
+	   StatLin "Printing Report"
+	   AP_Files
+	   CLOSE #13: OPEN "Invoices.STO" FOR RANDOM SHARED AS #13 LEN = LEN(Ins)
+
+	   PageNum = 0: HStoreInv s$
+	   GET #13, 1, Ins: s$ = Ins.Sto: v = Ins.Ven
+	   FOR x = 1 TO LOF(13) / LEN(Ins)
+		   IF INKEY$ = CHR$(27) THEN PRINT #11, CHR$(12); : EXIT SUB
+		   GET #13, x, Ins
+		   IF s$ <> Ins.Sto THEN
+			  PRINT #11, : PRINT #11, TAB(138); : PRINT #11, USING " #########,.##"; T1
+			  PRINT #11,
+			  PRINT #11, : PRINT #11, TAB(138); : PRINT #11, USING " #########,.##"; T2
+			  PRINT #11,
+			  LineNum = LineNum + 6: IF LineNum > 58 THEN PRINT #11, CHR$(12); : HStoreInv s$
+			  T1 = 0
+			  T2 = 0
+			  s$ = Ins.Sto
+			  v = Ins.Ven
+		   END IF
+		   IF v <> Ins.Ven THEN
+			  PRINT #11, : PRINT #11, TAB(138); : PRINT #11, USING " #########,.##"; T1
+			  PRINT #11,
+			  LineNum = LineNum + 3: IF LineNum > 58 THEN PRINT #11, CHR$(12); : HStoreInv s$
+			  T1 = 0
+			  v = Ins.Ven
+		   END IF
+		   GET #12, VAL(Ins.Sto), Sto
+		   GET #1, VAL(Ins.Act), Acc
+		   GET #2, Ins.Ven, Ven
+		   GET #7, Ins.Num, Inv
+		   LineNum = LineNum + 1: IF LineNum > 58 THEN PRINT #11, CHR$(12); : HStoreInv s$
+		   PRINT #11, USING "& "; Sto.Num; Sto.Nam; Ven.Num; Ven.Nam;
+		   PRINT #11, USING "######### "; Inv.Num;
+		   PRINT #11, USING "& "; Inv.Ref; Inv.Bdt; Inv.Chk; Ins.Act; Acc.Nam;
+		   PRINT #11, USING "   ######,.##"; VAL(Ins.Amt)
+		   T1 = T1 + VAL(Ins.Amt)
+		   T2 = T2 + VAL(Ins.Amt)
+		   T3 = T3 + VAL(Ins.Amt)
+	   NEXT
+	   PRINT #11, : PRINT #11, TAB(138); : PRINT #11, USING " #########,.##"; T1
+	   PRINT #11,
+	   PRINT #11, : PRINT #11, TAB(138); : PRINT #11, USING " #########,.##"; T2
+	   PRINT #11,
+	   PRINT #11, : PRINT #11, TAB(138); : PRINT #11, USING " #########,.##"; T3
+	END IF
+END SUB
+
+DEFINT T
 DEFLNG L
 SUB mapVenMas ()
 	CALL MhDisplayByName(0, 0, "AP-VenMas", e)
@@ -1577,13 +1711,20 @@ SUB VenAcct ()
 		IF INKEY$ = CHR$(27) THEN EXIT FOR
 		GET #4, y, Vnx
 		GET #2, Vnx.Num, Ven
-		IF Ven.Num > "0000" THEN
-		   PRINT #11, USING "&  "; Ven.Num; Ven.Nam;
-		   PRINT #11, USING "#######,.##-"; Ven.Mbb / 100; Ven.Mgr / 100; (Ven.Mds + Ven.Mcr) / 100; Ven.Mpd / 100; (Ven.Mbb + Ven.Mgr - Ven.Mds - Ven.Mcr - Ven.Mpd) / 100; : PRINT #11, "   ";
-		   PRINT #11, USING "########,.##-"; Ven.Ybb / 100; Ven.Ygr / 100; (Ven.Yds + Ven.Ycr) / 100; Ven.Ypd / 100; (Ven.Ybb + Ven.Ygr - Ven.Yds - Ven.Ycr - Ven.Ypd) / 100
-		   L1 = L1 + Ven.Mbb: L2 = L2 + Ven.Mgr: L3 = L3 + Ven.Mds + Ven.Mcr: L4 = L4 + Ven.Mpd
-		   L5 = L5 + Ven.Ybb: L6 = L6 + Ven.Ygr: L7 = L7 + Ven.Yds + Ven.Ycr: L8 = L8 + Ven.Ypd
-		   LineNum = LineNum + 1: IF LineNum > 60 THEN PRINT #11, CHR$(12); : HVendor "00"
+		IF Ven.Ygr > 0 THEN
+			IF Ven.Num > "0000" THEN
+			   PRINT #11, USING "&  "; Ven.Num; Ven.Nam;
+			   PRINT #11, USING "#######,.##-"; Ven.Mbb / 100; Ven.Mgr / 100; (Ven.Mds + Ven.Mcr) / 100; Ven.Mpd / 100; (Ven.Mbb + Ven.Mgr - Ven.Mds - Ven.Mcr - Ven.Mpd) / 100; : PRINT #11, "   ";
+			   PRINT #11, USING "########,.##-"; Ven.Ybb / 100; Ven.Ygr / 100; (Ven.Yds + Ven.Ycr) / 100; Ven.Ypd / 100; (Ven.Ybb + Ven.Ygr - Ven.Yds - Ven.Ycr - Ven.Ypd) / 100
+			   L1 = L1 + Ven.Mbb: L2 = L2 + Ven.Mgr: L3 = L3 + Ven.Mds + Ven.Mcr: L4 = L4 + Ven.Mpd
+			   L5 = L5 + Ven.Ybb: L6 = L6 + Ven.Ygr: L7 = L7 + Ven.Yds + Ven.Ycr: L8 = L8 + Ven.Ypd
+			   LineNum = LineNum + 6: IF LineNum > 60 THEN PRINT #11, CHR$(12); : HVendor "00"
+			END IF
+			PRINT #11, Ven.Con, , Ven.Co1
+			PRINT #11, Ven.Add, , Ven.Ad1
+			PRINT #11, Ven.Str, , Ven.Sr1
+			PRINT #11, Ven.Cty; " "; Ven.Sta; " "; Ven.Zip, , Ven.Ct1; " "; Ven.St1; " "; Ven.Zi1
+			PRINT #11, "TEL: "; Ven.Tel; "  FAX: "; Ven.Fax, , "TEL: "; Ven.Te1; "  FAX: "; Ven.Fa1
 		END IF
 	NEXT
 	PRINT #11,
