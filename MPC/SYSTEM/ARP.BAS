@@ -44,7 +44,7 @@ REM $INCLUDE: '..\Include\Receipts.Rec'
 REM $INCLUDE: '..\Include\Material.REC'
 
 	DIM SHARED Acc AS Accounts
-	DIM SHARED Cus AS customer
+	DIM SHARED Cus AS Customer
 	DIM SHARED Cnx AS CusIndex
 	DIM SHARED Inv AS Invoices
 	DIM SHARED Inx AS InvIndex
@@ -129,7 +129,7 @@ REM $INCLUDE: '..\Include\Material.REC'
 	IF f$ = "0" THEN f = 10
 	OpenFiles
 	IF f$ = CHR$(27) GOTO Terminate
-	ON f GOTO InvNew, InvEdt, Receipt, 20, 30, 40, customer, 50, MonEnd, YerEnd
+	ON f GOTO InvNew, InvEdt, Receipt, 20, 30, 40, Customer, 50, MonEnd, YerEnd
 	GOTO 10
 20  RUN "ARD": GOTO 10
 30  RUN "ARR": GOTO 10
@@ -299,6 +299,7 @@ SaveInv: 'อออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออÛ
 	   Cus.Mpd = Cus.Mpd + VAL(Inv.Pmt) * 100: Cus.Ypd = Cus.Ypd + VAL(Inv.Pmt) * 100
 	   Cus.Mco = Cus.Mco + VAL(Cst$) * 100:    Cus.Yco = Cus.Yco + VAL(Cst$) * 100
 	   PUT #1, Cnx.Num, Cus '----------------------update customer-----------
+
 	   InvPost '-----------------------------------update accounts-----------
 
 	   IF oCu$ > "    " THEN
@@ -317,6 +318,7 @@ SaveInv: 'อออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออÛ
 			 EXIT FOR
 		  END IF
 		  NEXT
+  
 		  GET #1, Cnx.Num, Cus
 		  Cus.Mgr = Cus.Mgr - VAL(Grs$) * 100: Cus.Ygr = Cus.Ygr - VAL(Grs$) * 100
 		  Cus.Mcr = Cus.Mcr - VAL(Crd$) * 100: Cus.Ycr = Cus.Ycr - VAL(Crd$) * 100
@@ -326,10 +328,11 @@ SaveInv: 'อออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออÛ
 		  Cus.Mpd = Cus.Mpd - VAL(Pmt$) * 100: Cus.Ypd = Cus.Ypd - VAL(Pmt$) * 100
 		  Cus.Mco = Cus.Mco - VAL(oCs$) * 100: Cus.Yco = Cus.Yco - VAL(oCs$) * 100
 		  PUT #1, Cnx.Num, Cus '-------------------update customer-----------
+
 		  InvVoid '--------------------------------update accounts-----------
 	   END IF
 	   IF Sort > 299 THEN InvSort
-	   IF Edit GOTO 10 ELSE GOTO InvNew
+	   IF Edit GOTO InvEdt ELSE GOTO InvNew
 	END IF
 	GOTO 120
 InvEdt: 'ออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออÛ
@@ -450,7 +453,7 @@ Receipt: 'อออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออÛ
 	   GOTO 300
 	END IF
 	GOTO 310
-customer: 'ออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออÛ
+Customer: 'ออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออÛ
 	IF Sort THEN InvSort
 	OpenFiles
 	WIDTH 80, 50: DEF SEG = Segment: BLOAD "Customer.SCR", 0: DEF SEG
@@ -720,8 +723,13 @@ END SUB
 SUB CusEdit ()
 	CusShow
 	p$ = Cus.Nam
+	c$ = Cus.Cod
+	c = Cnx.Num
 610 EntryU 2, 47, 4, e, b, Cus.Cod:     IF e THEN 650 ELSE IF b THEN 610
 	IF Cus.Cod < "!" THEN WinMssg "Code please?": GOTO 610
+	IF Cus.Cod <> c$ THEN              'check for duplicate code
+	   IF CusFind(Cus.Cod) THEN WinMssg "Duplicate Code!": GOTO 610
+	END IF
 611 EntryS 2, 52, 28, e, b, Cus.Nam:    IF e THEN 650 ELSE IF b THEN 610
 	IF Cus.Nam < "!" THEN WinMssg "Name must not be blank": GOTO 610
 612 EntryS 6, 52, 28, e, b, Cus.Man:    IF e THEN 650 ELSE IF b THEN 611
@@ -752,13 +760,14 @@ SUB CusEdit ()
 	IF Confirm THEN
 	   Cnx.Nam = Cus.Nam
 	   Cnx.Cod = Cus.Cod
+	   Cnx.Num = c
 	   PUT #2, Cnx.Num, Cnx
 	   PUT #1, Cnx.Num, Cus
-	   IF p$ <> Cus.Nam THEN CusSort
+	   IF p$ <> Cus.Nam OR c$ <> Cus.Cod THEN CusSort
 	   Top = LOF(1) \ LEN(Cus)
 	   CusDisp x
 	ELSE
-	   GOTO 610
+	   GOTO 633
 	END IF
 650
 END SUB
@@ -785,6 +794,7 @@ DEFSNG L, R
 SUB CusShow ()
 	COLOR 10, 0
 	GET #1, Cnx.Num, Cus
+	LOCATE 3, 47:  PRINT USING "####"; Cnx.Num;
 	LOCATE 2, 47:  PRINT Cus.Cod;
 	LOCATE 2, 52:  PRINT Cus.Nam;
 	LOCATE 6, 52:  PRINT Cus.Man;
