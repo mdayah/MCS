@@ -414,11 +414,10 @@ SUB mglJrnEdt ()
     ERASE oAc, oAm, oTy
     CALL MhDisplayByName(0, 0, "GL-Journal", e)
 200 EntryN 6, 24, 10, 0, e, b, f$: IF e THEN EXIT SUB ELSE IF b THEN 200
-    IF VAL(f$) < MonthEnd + 1 THEN WinMssg "Belongs to last period": GOTO 200
     Jn = FindJrn(VAL(f$))
     IF Jn = 0 THEN WinMssg "No such transaction": GOTO 200
     Jx = Jn
-    GET #2, VAL(f$), Jrn
+    GET #2, Jn, Jrn
     JrnDisp
     JrnEnt e
     IF e = 0 THEN mglJrnEdt
@@ -503,7 +502,7 @@ SUB mglJrnNew ()
     StatLin "Make New Journal Entry"
     oSt = ""
     ERASE oAc, oAm, oTy
-    GET #2, LOF(2) / LEN(Jrn), Jrn
+    IF LOF(2) / LEN(Jrn) > 0 THEN GET #2, LOF(2) / LEN(Jrn), Jrn
     JrnNum = Jrn.Num + 1
     GET #2, JrnNum, Jrn
     Jn = 1 + LOF(2) / LEN(Jrn)

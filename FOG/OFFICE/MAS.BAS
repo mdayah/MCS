@@ -1030,7 +1030,7 @@ DO: RETRIEVE #10, Inv
        UPDATE #10, Inv
     END IF
     MOVENEXT #10
-    x = x + 1: LOCATE 50, 45: PRINT x;
+    x& = x& + 1: LOCATE 50, 45: PRINT USING "#######"; x&;
 LOOP UNTIL EOF(10)
     LPRINT
     m = FindPrc(d$ + m$ + o$)
@@ -1040,6 +1040,7 @@ LOOP UNTIL EOF(10)
        Prc.Cod = c$
        PUT #3, m, Prc
     END IF
+
     SortPrc
 END SUB
 
@@ -1070,7 +1071,7 @@ DO: RETRIEVE #10, Inv
        UPDATE #10, Inv
     END IF
     MOVENEXT #10
-    x = x + 1: LOCATE 50, 45: PRINT x;
+    x& = x& + 1: LOCATE 50, 45: PRINT USING "######"; x&;
 LOOP UNTIL EOF(10)
     LPRINT
     FOR x = 1 TO LOF(3) \ LEN(Prc)

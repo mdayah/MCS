@@ -50,9 +50,9 @@ DECLARE SUB mTM ()
 
 '$INCLUDE: '..\Include\Config.off'
 
-    ON ERROR GOTO Errors
+'   ON ERROR GOTO Errors
 
-    y = SETMEM(-16384)   ' SETMEM in MS-DOS session under
+'   y = SETMEM(-16384)   ' SETMEM in MS-DOS session under
                          ' Windows
     
     SCREEN 0, 0, 0, 0: WIDTH 80, 50
@@ -321,11 +321,30 @@ END FUNCTION
 
 DEFSNG A-Z
 SUB Heading ()
-    LPRINT CHR$(27); CHR$(24);
-    WIDTH LPRINT 255: LPRINT
+    WIDTH LPRINT 255            'Supress Line Feed
+    'SELECT CASE Laser
+    'CASE 0 '=====================EPSON PRINTER
+    '     LPRINT CHR$(27); "@";  'Reset Printer
+    '     LPRINT CHR$(27); "M";  'Elite Pitch
+    '     LPRINT CHR$(15)        'Condensed
+    'CASE 1 '=====================HP LaserJET
+         LPRINT CHR$(27); "E";       'Reset Printer
+         LPRINT CHR$(27); "(10U";    'PC-8 character set
+         LPRINT CHR$(27); "(s0P";    'Fixed font
+         LPRINT CHR$(27); "(s4102T"; 'Letter Gothic
+         LPRINT CHR$(27); "(s2B";    'Demi bold
+         LPRINT CHR$(27); "(s20H";   'Pitch 20 cpi
+         LPRINT CHR$(27); "&l2A";    '8.5" x 11"
+         LPRINT CHR$(27); "&l0E";    'Top margin 0 lines
+         LPRINT CHR$(27); "&a0L";    'Left margin 0
+         LPRINT CHR$(27); "&a164M";  'Right margin
+         LPRINT CHR$(27); "&l66F";   'Text length 66 lines
+         LPRINT CHR$(27); "&s0C"     'Line wrap
+    'END SELECT
     PageNum = PageNum + 1: LineNum = 8
     LPRINT DATE$; TAB(70); "F. O. G. ENTERPRISES"; TAB(150); "Page:"; PageNum
     LPRINT TIME$; TAB(70); "Harriman . Tennessee": LPRINT
+    LPRINT
 END SUB
 
 SUB KeyPres (f$)
