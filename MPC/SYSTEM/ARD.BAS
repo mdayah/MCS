@@ -67,7 +67,7 @@ KEY OFF: KEY 1, "1": KEY 2, "2": KEY 3, "3": KEY 4, "4": KEY 5, "5"
 	IF f$ = "0" THEN f = 10
 	OpenFiles
 	IF f$ = CHR$(27) GOTO Terminate
-	ON f GOTO InvReg, SalReg, SalSum, SalCus, CusBuy, RctReg, Lables, SalRpt, RctRpt
+	ON f GOTO InvReg, SalReg, SalSum, SalCus, CusBuy, RctReg, Lables, SalRpt, RctRpt, IndexCards
 	GOTO 10
 InvReg: 'ออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออÛ
 	T1 = 0: T2 = 0: T3 = 0: T4 = 0: T5 = 0: T6 = 0: d$ = DATE$
@@ -173,7 +173,9 @@ SalReg: 'ออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออÛ
 	CASE 1: IF p$ <> Sal.Cod THEN GOSUB 410
 			LineNum = LineNum + 1
 			IF LineNum > 60 THEN IF s THEN HSales ELSE HSalesSum
-			LPRINT USING "&  "; Sal.Typ + Sal.Itm; Sal.Mat; Sal.Qty + " " + Sal.Mes;
+			GET #10, VAL(Sal.Itm), Mat
+			LPRINT USING "&  "; Sal.Typ + Sal.Itm; Sal.Mat;
+			LPRINT USING " #####.## & "; VAL(Sal.Qty) / VAL(Mat.Fra); Mat.Con;
 			LPRINT USING "#######.##  "; VAL(Sal.Cog); VAL(Sal.Cog) / VAL(Sal.Qty); VAL(Sal.Prc);
 			LPRINT USING "#######.##  "; VAL(Sal.Prc) / VAL(Sal.Qty); VAL(Sal.Prc) - VAL(Sal.Cog);
 			LPRINT USING "  &"; Sal.Inv; Sal.Cod; Sal.Cus
@@ -203,8 +205,8 @@ SalReg: 'ออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออÛ
 		   CASE 2:
 	END SELECT
 	LPRINT TAB(37);
-	LPRINT USING "#######.## &"; T1;
-	IF s THEN LPRINT "  ";  ELSE LPRINT Mat.Mes;
+	LPRINT USING "#######.## &"; T1 / VAL(Mat.Fra);
+	IF s THEN LPRINT "  ";  ELSE LPRINT Mat.Con;
 	IF T1 = 0 THEN
 	   LPRINT USING "  #######.##"; T2; 0; T3; 0; T3 - T2;
 	   LPRINT USING "    ###.##%"; 0;
@@ -277,6 +279,38 @@ Lables: 'ออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออÛ
 	   LPRINT Cus.Str
 	   LPRINT RTRIM$(Cus.Cty); ", "; Cus.Sta; " "; Cus.Zip
 	   LPRINT
+	   LPRINT
+	END IF
+	NEXT
+	GOTO 10
+IndexCards: 'ออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออÛ
+	Printing
+	LPRINT CHR$(27); "@"; CHR$(27); "E";
+	e = LOF(3) \ LEN(Cnx)
+	FOR x = 1 TO e
+	IF INKEY$ = CHR$(27) THEN EXIT FOR
+	Complete x, e
+	GET #3, x, Cnx
+	IF Cnx.Cod <> "þþþþ" THEN
+	   GET #1, Cnx.Num, Cus
+			LPRINT CHR$(27); "-1";
+	   LPRINT " "; Cus.Cod; "  "; Cus.Nam
+			LPRINT CHR$(27); "-0";
+	   LPRINT " "; "Tax ID: "; Cus.Tax; "   Date: "; Cus.Dat
+			LPRINT CHR$(27); "-1";
+	   LPRINT " "; "Billing Address   "; Cus.Tel
+			LPRINT CHR$(27); "-0";
+	   LPRINT " "; Cus.Man
+	   LPRINT " "; Cus.Add
+	   LPRINT " "; Cus.Str
+			LPRINT CHR$(27); "-1";
+	   LPRINT " "; RTRIM$(Cus.Cty); " "; Cus.Sta; " "; Cus.Zip
+	   LPRINT " "; "Shipping Address  "; Cus.Ste
+			LPRINT CHR$(27); "-0";
+	   LPRINT " "; Cus.Sco
+	   LPRINT " "; Cus.Sad
+	   LPRINT " "; Cus.Ssr
+	   LPRINT " "; RTRIM$(Cus.Sct); " "; Cus.Sst; " "; Cus.Szi
 	   LPRINT
 	END IF
 	NEXT
@@ -378,7 +412,13 @@ SUB HSalesSum ()
 	LPRINT "======  ===========================  ============  ==========  ==========  ==========  ==========  ==========  ========="
 END SUB
 
-DEFINT A-Z
+DEFINT A-K, M-S, U-Z
+DEFLNG L
+DEFDBL T
+SUB IndexCards ()
+END SUB
+
+DEFINT L, T
 SUB InvFind (n$, f, e)
    f = 0: e = 0
    b = 1: t = LOF(6) \ LEN(Inx)

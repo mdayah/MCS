@@ -77,10 +77,10 @@ REM $INCLUDE: '..\Include\Material.REC'
 '    GET #7, x, Inx
 '    GET #4, Inx.Num, Inv
 '    SELECT CASE Inv.Num
-'    CASE "    8315": PRINT Inv.Num
-'    CASE "   17271": PRINT Inv.Num
-'    CASE "    1588": PRINT Inv.Num
-'    CASE "   10235": PRINT Inv.Num
+'    CASE "      34": PRINT Inv.Num
+'    CASE "      35": PRINT Inv.Num
+'    CASE "    1156": PRINT Inv.Num
+'    CASE "  427254": PRINT Inv.Num
 '    CASE "    7052": PRINT Inv.Num
 '    CASE "     332": PRINT Inv.Num
 '    CASE "    2567": PRINT Inv.Num
@@ -94,7 +94,7 @@ REM $INCLUDE: '..\Include\Material.REC'
 '    NEXT
 '
 '    CLOSE
-'    STOP
+'
 '    KILL "..\Data\Invoices.MAS"
 '    KILL "..\Data\Invoices.INX"
 '    KILL "..\Data\Invoices.CUS"
@@ -103,8 +103,10 @@ REM $INCLUDE: '..\Include\Material.REC'
 '    NAME "..\Data\Invoices.TIN" AS "..\Data\Invoices.INX"
 '    Sort = 1
 '    InvSort
+'
 '    STOP
 '    GOTO 10
+
    '------------------------------------------------------------------------
 '   FOR y = 1 TO 12: READ Day(y): NEXT
     KEY OFF: KEY 1, "1": KEY 2, "2": KEY 3, "3": KEY 4, "4": KEY 5, "5"
