@@ -93,6 +93,7 @@ DECLARE FUNCTION Percent ()
 
     ON ERROR GOTO Errors
     IF COMMAND$ = "S" THEN Setup = 1
+    IF COMMAND$ = "L" THEN Laser = 1
 
     y = SETMEM(-16384)   ' SETMEM in MS-DOS session under
                          ' Windows
@@ -329,7 +330,7 @@ MenuData: 'ออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออÛ
     DATA " Reinstate  ","R",3
     DATA " EZA Days   ","E",3
     DATA " Free Days  ","F",3
-    DATA " Wavier     ","W",3
+    DATA " Waiver     ","W",3
     DATA " ReroUte    ","U",7
 
     DATA "Menu-Rct","",13,8
@@ -631,9 +632,12 @@ FUNCTION Percent ()
 END FUNCTION
 
 SUB RctSort ()
+    PCOPY 0, 2
     SortR = 0
     CLOSE
-    SHELL "SortF ..\DataFile\Receipts.Inx ..\DataFile\Receipts.AGR /L10 /+4,1 /+3,1 /+2,1 /+1,1 /+8,1 /+7,1 /+6,1 /+5,1 /Q"
+    'SHELL "SortF ..\DataFile\Receipts.Inx ..\DataFile\Receipts.AGR /L10 /+4,1 /+3,1 /+2,1 /+1,1 /+8,1 /+7,1 /+6,1 /+5,1 /Q"
+    SHELL "RPSORT /Q ..\DataFile\Receipts.Inx ..\DataFile\Receipts.AGR /F10 /+1:4F /+5:4F"
+    PCOPY 2, 0
 END SUB
 
 DEFSNG A-Q, S-Z
@@ -668,7 +672,7 @@ FUNCTION TraStat (f$)
             CASE "AS": TraStat = "A. Swap        "
             CASE "AT": TraStat = "A. Terminate   "
             CASE "AV": TraStat = "A. Void        "
-            CASE "AW": TraStat = "A. Wavier      "
+            CASE "AW": TraStat = "A. Waiver      "
             
             CASE "MC": TraStat = "M. Override    "
             CASE "ME": TraStat = "M. Erase Item  "
@@ -691,6 +695,7 @@ FUNCTION TraStat (f$)
             CASE "RV": TraStat = "R. Void        "
             CASE "RR": TraStat = "R. Reprint     "
             CASE "RT": TraStat = "R. Telephone   "
+            CASE "RC": TraStat = "R. Cell Phone  "
 
             CASE "CN": TraStat = "C. New         "
             CASE "CM": TraStat = "C. Edit        "
@@ -716,7 +721,7 @@ FUNCTION TraType ()
     CASE "AT": TraType = "& & & Terminated  agreement & for & route & {became idle: &}{in-service: &}"
     CASE "AU": TraType = "& & & Unpaid-out  agreement & for & route & {put on-rent: &}"
     CASE "AV": TraType = "& & & Voided      agreement & for & route & {became idle: & & & &}"
-    CASE "AW": TraType = "& & & Wavier  on  agreement & for & route & was &"
+    CASE "AW": TraType = "& & & Waiver  on  agreement & for & route & was &"
 
     CASE "MC": TraType = "& & & Rate code & override on & & & Model: & Dist: &"
     CASE "MG": TraType = "& & & Charged-off as  giveaway & & & Model: & Dist: &"

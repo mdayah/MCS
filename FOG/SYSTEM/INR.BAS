@@ -65,7 +65,7 @@ SUB AgrDetl (u$)
     LPRINT USING f$; Cus.Str; "        Status"; Agr.Sta; "            Weekly"; Agr.Wtr; Agr.Wrt; VAL(Agr.Wtr) * VAL(Agr.Wrt); " Late Charge"; Agr.Mlc / 100; Agr.Ylc / 100; Agr.Tlc / 100
     LPRINT USING f$; Cus.Cty + " " + Cus.Sta + " " + Cus.Zip; "     Frequency"; Agr.Frq; "          EZA Days"; "   "; "      "; Agr.Eza; " Trip Charge"; Agr.Mtc / 100; Agr.Ytc / 100; Agr.Ttc / 100
     LPRINT USING f$; "                          "; "    Issue Date"; Agr.Dat; "         Free Days"; "   "; "      "; Agr.Fre; "Other Charge"; Agr.Mot / 100; Agr.Yot / 100; Agr.Tot / 100
-    LPRINT USING f$; "Phone (Home): " + Cus.Tel; "First Due Date"; Agr.Due; "         Late Days"; "   "; "      "; Agr.Ndl; "      Wavier"; Agr.Min / 100; Agr.Yin / 100; Agr.Tin / 100
+    LPRINT USING f$; "Phone (Home): " + Cus.Tel; "First Due Date"; Agr.Due; "         Late Days"; "   "; "      "; Agr.Ndl; "      Waiver"; Agr.Min / 100; Agr.Yin / 100; Agr.Tin / 100
     LPRINT USING f$; "Phone (Work): " + Cus.Wor; " Next Due Date"; Agr.Nxt; "Number of Receipts"; "   "; "      "; Agr.Rct; "   Referrals"; Agr.Mrf / 100; Agr.Yrf / 100; Agr.Trf / 100
     LPRINT USING f$; "Phone (Work): " + Cus.Wt1; "   Payout Date"; Agr.Pod; "     Payout Amount"; "   "; "      "; p / 100; "   Unapplied"; Agr.Una / 100; Agr.Una / 100; Agr.Una / 100
     LPRINT
@@ -128,7 +128,7 @@ SUB AgrDetl (u$)
 EXIT SUB
 400 LPRINT "==============================================================================================================================================================="
     LPRINT "  Receipt                Next     Rct                    Sales    Late    Trip   Other                          Amount   Amount                                "
-    LPRINT "   Date     Due Date   Due Date  Number  Rent   Discnt    Tax     Fees   Charge  Charge  Wavier Reffer   Credit   Due     Paid  Unappl   Period    Payment Type"
+    LPRINT "   Date     Due Date   Due Date  Number  Rent   Discnt    Tax     Fees   Charge  Charge  Waiver Reffer   Credit   Due     Paid  Unappl   Period    Payment Type"
     LPRINT "========== ========== ========== ====== ======= ======= ======= ======= ======= ======= ======= ======= ======= ======= ======= ====== ========== ============="
     RETURN
 END SUB
@@ -210,7 +210,7 @@ SUB HBor ()
     Heading
     LPRINT TAB(74); "BOR LISTING": LPRINT
     LPRINT "                            Agr    Contract                                     Amount         Payout   Payout  Agr. ===ONE==== ===TWO==== ==THREE=== ===FOUR==="
-    LPRINT "Customer Name              Number    Date     Date Due      Terms & Rates        Due  Wavier    Date    Amount  Code Serial Num Serial Num Serial Num Serial Num"
+    LPRINT "Customer Name              Number    Date     Date Due      Terms & Rates        Due  Waiver    Date    Amount  Code Serial Num Serial Num Serial Num Serial Num"
     LPRINT "========================== ====== ========== ========== ======================= ============ ========== ======= ==== ========== ========== ========== =========="
 END SUB
 
@@ -537,11 +537,14 @@ SUB mCshRpt (w)
     LPRINT "Telephone Receipts"; TAB(138);
     LPRINT USING "######.##"; Act.Tel(1) / 100
 
+    LPRINT "Cel-Phone Receipts"; TAB(138);
+    LPRINT USING "######.##"; Act.Cel(1) / 100
+    
     LPRINT "        Petty Cash"; TAB(138);
     LPRINT USING "######.##"; Act.Pet(1) / 100
 
     LPRINT "     Total Deposit"; TAB(138);
-    LPRINT USING "######.##"; da + (Act.Tel(1) / 100) - (Act.Pet(1) / 100)
+    LPRINT USING "######.##"; da + (Act.Tel(1) / 100) + (Act.Cel(1) / 100) - (Act.Pet(1) / 100)
 
     LPRINT CHR$(12);
     PRINT #23, USING "& & & & ### &"; DATE$; TIME$; Pas.Nam; "Cash Journal           "; PageNum; "Page(s)."
@@ -935,6 +938,9 @@ SUB mRatRpt ()
         GET #10, Inx.Num, Inv
         IF Inv.Sta = 0 THEN
            IF InvRtrv THEN WinMssg "Code not found": EXIT SUB
+
+           LPRINT USING " &  "; Cod.Typ + Cod.Grp; Inv.Cod; " " + Inv.Bra + "  "; Inv.Dis; Cod.Des; Inv.Mdl; Inv.Ser; Inv.Dtp;
+
            Trm = VAL(Rat.Mtr(1))
            Rte = VAL(Rat.Mrt(1)) * 100
            Cst = 100 * VAL(Inv.Prc)
@@ -946,7 +952,7 @@ SUB mRatRpt ()
            IF m > .33 * Trm THEN m = .33 * Trm
            IF Inv.Ovr = "O" THEN m = 0
            w = m * DaysAvg \ 7
-           LPRINT USING " &  "; Cod.Typ + Cod.Grp; Inv.Cod; " " + Inv.Bra + "  "; Inv.Dis; Cod.Des; Inv.Mdl; Inv.Ser; Inv.Dtp;
+           
            FOR z = 1 TO 3
                IF Rat.Mtr(z) < "  1" THEN EXIT FOR
                LPRINT TAB(104);
