@@ -21,11 +21,13 @@ OPEN "..\DataFile\Customer.Mas" FOR RANDOM AS #1 LEN = LEN(Cus)
 OPEN "..\DataFile\Customer.Nam" FOR RANDOM AS #2 LEN = LEN(Cnx)
 OPEN "..\DataFile\Label.txt" FOR OUTPUT AS #3
 
+    CLS
+    LOCATE 1, 1: PRINT "   Total Customers: "; LOF(2) \ LEN(Cnx)
     FOR x = 1 TO LOF(2) \ LEN(Cnx)
     GET #2, x, Cnx
     GET #1, Cnx.Num, Cus
 
-'    IF Cus.Mmc = 0 THEN 'never extracted label
+    IF Cus.Mmc = 0 THEN 'never extracted label
        n = INSTR(Cus.Nam, ",")
        IF n THEN
            f$ = RTRIM$(LTRIM$(MID$(Cus.Nam, n + 1)))
@@ -36,11 +38,13 @@ OPEN "..\DataFile\Label.txt" FOR OUTPUT AS #3
        END IF
 
        WRITE #3, StoNum, f$ + " " + l$, Cus.Add, Cus.Str, Cus.Cty, Cus.Sta, Cus.Zip
-       PRINT x
+       y = y + 1
+       LOCATE 2, 1: PRINT "      New Customer: "; x
+       LOCATE 3, 1: PRINT "Total New Customer: "; y
 
        Cus.Mmc = DATEVALUE(DATE$) 'date label extracted
        PUT #1, Cnx.Num, Cus
-'    END IF
+    END IF
 
     NEXT
     CLOSE
