@@ -986,6 +986,7 @@ SUB mNewAgr ()
 	   InvCalc 1
 	ELSE
 	   IF FindCmb(Agr.Cmb) = 0 THEN IF WinComb THEN 106
+	   IF RIGHT$(Agr.Cmb, 3) = "XXX" AND Pas.Lvl < "7" THEN WinMssg "Requires high level access": GOTO 106
 	   Agr.Cmb = Cmb.Cod
 	   Group$ = Agr.Cmb
 	   Combo$ = RTRIM$(" " + Cmb.Cde(1) + " " + Cmb.Cde(2) + " " + Cmb.Cde(3) + " " + Cmb.Cde(4))
@@ -1332,7 +1333,7 @@ SUB mProAgr ()
 	Agr.Mlc = 0: Agr.Ylc = 0: Agr.Tlc = 0'Late fees
 	Agr.Mtc = 0: Agr.Ytc = 0: Agr.Ttc = 0'Trip charge
 	Agr.Mot = 0: Agr.Yot = 0: Agr.Tot = 0'Other charge
-	Agr.Min = 0: Agr.Yin = 0: Agr.Tin = 0'Wavier
+	Agr.Min = 0: Agr.Yin = 0: Agr.Tin = 0'Waiver
 	Agr.Mrf = 0: Agr.Yrf = 0: Agr.Trf = 0'Referral
 	Agr.Dta = DATE$
 	Agr.Act = "AN"
@@ -1746,7 +1747,7 @@ SUB mVoiAgr ()
 END SUB
 
 SUB mWavAgr ()
-	Statlin "Agreement Wavier"
+	Statlin "Agreement Waiver"
 	p$ = Pas.Ini
 	h$ = Pas.Lvl
 680 EntryS 3, 54, 26, e, b, Cus.Nam
@@ -1757,9 +1758,9 @@ SUB mWavAgr ()
 	IF Agr.Sta <> "A" THEN WinMssg "Not an active agreement!": GOTO 680
 	IF Agr.Frq = "C" THEN WinMssg "Not allowed, Cash Sale Agreement!": GOTO 680
 681 EntryU 35, 77, 1, e, b, Agr.Wav: IF e THEN EXIT SUB ELSE IF b THEN 680
-	IF INSTR("YN", Agr.Wav) = 0 THEN WinMssg "Wavier, Yes or No": GOTO 681
-	IF Agr.Wav = f$ THEN WinMssg "No change to wavier": GOTO 681
-	IF Confirm(1, "accept WAVIER") = 0 THEN 681
+	IF INSTR("YN", Agr.Wav) = 0 THEN WinMssg "Waiver, Yes or No": GOTO 681
+	IF Agr.Wav = f$ THEN WinMssg "No change to waiver": GOTO 681
+	IF Confirm(1, "accept WAIVER") = 0 THEN 681
 	PUT #16, Agx.Num, Agr
 	GET #16, Agx.Num, Agl
 	Tra.Dat = DATE$
