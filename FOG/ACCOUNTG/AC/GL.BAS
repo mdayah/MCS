@@ -549,7 +549,7 @@ SUB mglJrnEdt ()
     Jn = FindJrn(VAL(f$))
     IF Jn = 0 THEN WinMssg "No such transaction": GOTO 200
     Jx = Jn
-    GET #2, VAL(f$), Jrn
+    GET #2, Jn, Jrn
     GET #12, VAL(Jrn.Sto), Sto
     JrnDisp
     JrnEnt e
