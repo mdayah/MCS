@@ -127,24 +127,6 @@ SUB mDayOpt ()
               PRINT #26, USING TraType; Tra.Typ; TIME$; p$; Pet.Det; Pet.Amt
           NEXT
           CLOSE 28: KILL "..\DataFile\Expenses.Mas"
-          DO
-          mTelRct                                  'telephone receipts
-          mCshRpt 0                                'print cash journal
-          mVewOpt 1                                'activity journal
-          mDueOpt 1                                'delinquency sheet
-          TranLog                                  'transaction log
-          LOOP WHILE Response("Resp-20") = 0       'repeat if desired
-
-          Today$ = LEFT$(DayWeek$(DATE$), 3)       'today's initials
-          SHELL "fSpool Office." + Today$ + " >NUL"'print to file
-          Laser = 1                                'set laser printer
-          mCshRpt 0                                'print cash journal
-          mVewOpt 1                                'activity journal
-          mDueOpt 1                                'delinquency sheet
-          TranLog                                  'transaction log
-          IF Today$ = RptDay THEN mOrdRpt 0        'inventory orders
-          Laser = 0                                'reset laser printer
-          SHELL "fSpool /U >NUL"                   'reset to printer
 
           Statlin "Updating Merchandise"
           FOR x = 1 TO LOF(10) \ LEN(Inv)          'DEPRECIATION
@@ -163,7 +145,6 @@ SUB mDayOpt ()
           CASE 15
                L = 0
           END SELECT
-
                             Inv.Mde = Inv.Mde + L  'Depreciate
                             Inv.Yde = Inv.Yde + L  '
                             Inv.Tde = Inv.Tde + L  '----------
@@ -197,6 +178,26 @@ SUB mDayOpt ()
           Act.Dep(z) = Act.Dep(z) + Lt             'update depreciation
           NEXT                                     '
           PUT #22, 1, Act                          '
+
+         'Reorts------------------------------------------------------
+          DO
+          mTelRct                                  'telephone receipts
+          mCshRpt 0                                'print cash journal
+          mVewOpt 1                                'activity journal
+          mDueOpt 1                                'delinquency sheet
+          TranLog                                  'transaction log
+          LOOP WHILE Response("Resp-20") = 0       'repeat if desired
+
+          Today$ = LEFT$(DayWeek$(DATE$), 3)       'today's initials
+          SHELL "fSpool Office." + Today$ + " >NUL"'print to file
+          Laser = 1                                'set laser printer
+          mCshRpt 0                                'print cash journal
+          mVewOpt 1                                'activity journal
+          mDueOpt 1                                'delinquency sheet
+          TranLog                                  'transaction log
+          IF Today$ = RptDay THEN mOrdRpt 0        'inventory orders
+          Laser = 0                                'reset laser printer
+          SHELL "fSpool /U >NUL"                   'reset to printer
           
           ZeroAct 1                                'clear day activity
           EndDay = DATE$                           'update config date
@@ -390,7 +391,7 @@ SUB mMonOpt ()
               Agr.Mlc = 0'Late charge
               Agr.Mtc = 0'Trip charge
               Agr.Mot = 0'Other charges
-              Agr.Min = 0'Wavier
+              Agr.Min = 0'Waiver
               Agr.Mrf = 0'Refferal
               PUT #16, r, Agr
           NEXT
@@ -674,25 +675,26 @@ SUB mVewOpt (a)
     LOCATE 16, 15 + x * 11: PRINT USING d$; Act.Una(x) / 100;
     LOCATE 18, 15 + x * 11: PRINT USING d$; Act.Amt(x) / 100;
     LOCATE 19, 15 + x * 11: PRINT USING d$; Act.Tel(x) / 100;
-    LOCATE 20, 15 + x * 11: PRINT USING d$; Act.Pet(x) / 100;
-    LOCATE 22, 15 + x * 11: PRINT USING d$; (Act.Amt(x) + Act.Tel(x) - Act.Pet(x)) / 100;
-    LOCATE 23, 15 + x * 11: PRINT USING d$; (Act.Amt(x) - Act.Pet(x) - Act.Tax(x)) / 100;
+    LOCATE 20, 15 + x * 11: PRINT USING d$; Act.Cel(x) / 100;
+    LOCATE 21, 15 + x * 11: PRINT USING d$; Act.Pet(x) / 100;
+    LOCATE 23, 15 + x * 11: PRINT USING d$; (Act.Amt(x) + Act.Tel(x) + Act.Cel(x) - Act.Pet(x)) / 100;
+    LOCATE 24, 15 + x * 11: PRINT USING d$; (Act.Amt(x) - Act.Pet(x) - Act.Tax(x)) / 100;
     
-    LOCATE 25, 15 + x * 11: PRINT USING w$; Act.Agn(x);
-    LOCATE 26, 15 + x * 11: PRINT USING w$; Act.Agv(x);
-    LOCATE 27, 15 + x * 11: PRINT USING w$; Act.Agt(x);
-    LOCATE 28, 15 + x * 11: PRINT USING w$; Act.Agc(x);
-    LOCATE 29, 15 + x * 11: PRINT USING w$; Act.Agp(x);
-    LOCATE 30, 15 + x * 11: PRINT USING w$; Act.Agr(x);
+    LOCATE 26, 15 + x * 11: PRINT USING w$; Act.Agn(x);
+    LOCATE 27, 15 + x * 11: PRINT USING w$; Act.Agv(x);
+    LOCATE 28, 15 + x * 11: PRINT USING w$; Act.Agt(x);
+    LOCATE 29, 15 + x * 11: PRINT USING w$; Act.Agc(x);
+    LOCATE 30, 15 + x * 11: PRINT USING w$; Act.Agp(x);
+    LOCATE 31, 15 + x * 11: PRINT USING w$; Act.Agr(x);
                  
-    LOCATE 32, 15 + x * 11: PRINT USING w$; Act.Rcn(x);
-    LOCATE 33, 15 + x * 11: PRINT USING w$; Act.Rcv(x);
-    LOCATE 34, 15 + x * 11: PRINT USING w$; Act.Rcb(x);
-    LOCATE 35, 15 + x * 11: PRINT USING w$; Act.Rcc(x);
+    LOCATE 33, 15 + x * 11: PRINT USING w$; Act.Rcn(x);
+    LOCATE 34, 15 + x * 11: PRINT USING w$; Act.Rcv(x);
+    LOCATE 35, 15 + x * 11: PRINT USING w$; Act.Rcb(x);
+    LOCATE 36, 15 + x * 11: PRINT USING w$; Act.Rcc(x);
 
-    LOCATE 37, 15 + x * 11: PRINT USING w$; Act.Eza(x);
-    LOCATE 38, 15 + x * 11: PRINT USING w$; Act.FRd(x);
-    LOCATE 39, 15 + x * 11: PRINT USING w$; Act.Ltd(x);
+    LOCATE 38, 15 + x * 11: PRINT USING w$; Act.Eza(x);
+    LOCATE 39, 15 + x * 11: PRINT USING w$; Act.FRd(x);
+    LOCATE 40, 15 + x * 11: PRINT USING w$; Act.Ltd(x);
     NEXT
 
     IF a = 0 THEN
@@ -713,7 +715,7 @@ SUB mVewOpt (a)
        ELSE
           LPRINT CHR$(27); "!"; CHR$(0)
        END IF
-       FOR L = 2 TO 40
+       FOR L = 2 TO 41
        FOR c = 1 TO 80
        LPRINT CHR$(SCREEN(L, c));
        NEXT
@@ -776,7 +778,7 @@ SUB mYerOpt ()
               Agr.Ylc = 0'Late charge
               Agr.Ytc = 0'Trip charge
               Agr.Yot = 0'Other charges
-              Agr.Yin = 0'Wavier
+              Agr.Yin = 0'Waiver
               Agr.Yrf = 0'Refferal
               PUT #16, r, Agr
           NEXT
@@ -839,6 +841,7 @@ SUB ZeroAct (d)
     Act.Pet(d) = 0
     Act.Pay(d) = 0
     Act.Tel(d) = 0
+    Act.Cel(d) = 0
     Act.Sal(d) = 0
     Act.Rnt(d) = 0
     Act.Dis(d) = 0
