@@ -1,12 +1,12 @@
 TYPE Old
-     Part1 AS STRING * 1224
-     Part2 AS STRING * 248
+     Part1 AS STRING * 72
+     Part2 AS STRING * 1424
 END TYPE
 
 TYPE New
-     Part1  AS STRING * 1224
-     Inu(5) AS LONG
-     Part2  AS STRING * 248
+     Part1  AS STRING * 72
+     Cel(5) AS LONG
+     Part2  AS STRING * 1424
 END TYPE
 
 REM $INCLUDE: '..\Include\Activity.REC'
@@ -26,7 +26,7 @@ REM $INCLUDE: '..\Include\Activity.REC'
     N.Part2 = O.Part2
 
     FOR x = 0 TO 5
-        N.Inu(x) = 0
+        N.Cel(x) = 0
     NEXT
     PUT #2, 1, N
 

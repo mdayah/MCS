@@ -3,6 +3,7 @@ TYPE Activity
      Pet(5) AS LONG      'Petty Cash
      Pay(5) AS LONG      'Payout Amount
      Tel(5) AS LONG      'Phone Receipts
+     Cel(5) AS LONG      'Cell-Phone Receipts
      Sal(5) AS LONG      'Cash sales
      Rnt(5) AS LONG      'Rental
      Dis(5) AS LONG      'Discount
