@@ -70,7 +70,7 @@ REM $INCLUDE: '..\Include\Library.REC'
     ON ERROR GOTO Errors
     CLS : WIDTH 80, 50
 
-    CALL MhOpenScreenLib("C:\MPC.SLB" + CHR$(0), e)
+    CALL MhOpenScreenLib("MPC.SLB" + CHR$(0), e)
     CALL MhBlinkOff
     CALL MhShadowOn(0, 8)
 

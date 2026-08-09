@@ -150,11 +150,11 @@ SUB mAudRpt (s)
         IF s AND Inv.Sto <> s$ THEN EXIT DO
         IF v$ <> Inv.Grp THEN GOSUB 510
         IF Inv.Sta < 9 THEN
-           LineNum = LineNum + 1: IF LineNum > 60 THEN LPRINT CHR$(12); : HAudit
+'           LineNum = LineNum + 1: IF LineNum > 60 THEN LPRINT CHR$(12); : HAudit
            IF FindCod(Inv.Cod) = 0 THEN ERROR 200
            LPRINT USING "  &   &  &  &  &  "; Inv.Sto; Cod.Typ + Cod.Grp; Inv.Cod; Inv.Bra; Inv.Dis;
            LPRINT USING "&  "; Cod.Des; Inv.Mdl; Inv.Ser; Status(Inv.Sta); Inv.Agr;
-           LPRINT USING "  &"; Inv.Dtp; Inv.Dtr; Inv.Dta; TraStat(Inv.Act)
+           LPRINT USING "  &"; Inv.Dtp; Inv.Dtr; Inv.Dta; TraStat(Inv.Act); Inv.Prc
            IF Inv.Sta = 2 OR Inv.Sta = 8 THEN L1 = L1 + 1 ELSE L2 = L2 + 1
         END IF
         MOVENEXT #10
@@ -190,11 +190,11 @@ SUB mExtRpt (s)
         IF Inv.Sto <> s$ THEN EXIT DO
         IF l > 0 AND v$ <> Inv.Grp THEN GOSUB 512
         IF Inv.Sta > 9 AND Inv.Sta < 15 THEN
-           LineNum = LineNum + 1: IF LineNum > 60 THEN LPRINT CHR$(12); : HExting
+'           LineNum = LineNum + 1: IF LineNum > 60 THEN LPRINT CHR$(12); : HExting
            IF FindCod(Inv.Cod) = 0 THEN ERROR 200
            LPRINT USING "  &   &  &  &  &  "; Inv.Sto; Cod.Typ + Cod.Grp; Inv.Cod; Inv.Bra; Inv.Dis;
            LPRINT USING "&  "; Cod.Des; Inv.Mdl; Inv.Ser; Status(Inv.Sta); Inv.Agr;
-           LPRINT USING "  &"; Inv.Dtp; Inv.Dtr; Inv.Dta; TraStat(Inv.Act)
+           LPRINT USING "  &"; Inv.Dtp; Inv.Dtr; Inv.Dta; TraStat(Inv.Act); Inv.Prc
            L1 = L1 + 1
         END IF
         MOVENEXT #10
