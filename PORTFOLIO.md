@@ -189,7 +189,7 @@ Shared across all projects.
 
 | Metric | Value |
 |--------|-------|
-| **Total Application Code** | ~46,000 lines |
+| **Total Application Code** | ~52,000 lines (curated; incl. ~5,700 decoded from binary .BAS) |
 | **Number of Complete Systems** | 9 (2 full ERP, 1 rent-to-own, 1 dental, 4 payroll, 1 utility) |
 | **Different Business Verticals** | 5 (food manufacturing, poultry wholesaling, rent-to-own retail, dental lab, payroll services) |
 | **Development Span** | 1988-2006 (18 years) |

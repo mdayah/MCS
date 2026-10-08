@@ -14,7 +14,7 @@ For the fastest route into the programmer's work, read [CODE_TOUR.md](CODE_TOUR.
 
 ## Executive Summary
 
-This is a working archive of **business software built by a single developer beginning in 1988**, first in Microsoft BASIC/QuickBASIC-era tools and later maintained with Visual Basic for MS-DOS. The collection spans multiple industries and contains roughly 46,000 lines in a curated, de-duplicated application count; a raw count is higher because FOG contains parallel SYSTEM, RTO, OFFICE, and accounting trees.
+This is a working archive of **business software built by a single developer beginning in 1988**, first in Microsoft BASIC/QuickBASIC-era tools and later maintained with Visual Basic for MS-DOS. The collection spans multiple industries and contains roughly 52,000 lines in a curated, de-duplicated application count (about 66,000 raw, because FOG contains parallel SYSTEM, RTO, OFFICE, and accounting trees). That includes about 5,700 lines from twelve modules that survived only in QuickBASIC/VB-DOS binary save format; each was opened in the original Visual Basic for MS-DOS under DOSBox-X and saved as text beside the untouched original as `NAME.TXT.BAS`.
 
 - **PFC**: Complete 12-module ERP for food manufacturing (job costing, recipe management)
 - **MPC**: Full accounting system for McKenry Produce Company, a Knoxville **poultry** business (523 customer slots / 410 populated; 99 employee slots / 51 populated in the preserved masters)
