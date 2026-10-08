@@ -15,7 +15,7 @@ CNB is a **utility program** that converts payroll data between different file f
 | Era | 1999 |
 | Purpose | Banking data interchange |
 | Size | 24 MB (with toolchain) |
-| Core Code | ~608 lines |
+| Core Code | 226 lines (`CNB.BAS`) |
 
 ## Directory Structure
 
@@ -138,7 +138,7 @@ The `floppy/` directory contains anonymized test data:
 | **Type** | Converter | Payroll System | Full ERP |
 | Purpose | Format conversion | Pay processing | Business mgmt |
 | Modules | 1 | 3 | 8-12 |
-| Code Lines | ~608 | ~2,700 | ~6,800 |
+| Code Lines | 226 | ~2,700 | ~6,800 |
 | Data Files | Text I/O | Binary DB | Binary DB |
 
 **CNB is a single-purpose utility** - it converts file formats rather than managing business data.
