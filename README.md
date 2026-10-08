@@ -21,6 +21,7 @@ This is a working archive of **business software built by a single developer beg
 - **FOG**: **Rent-to-own** home-furnishings management system with multi-store support (3,479 populated customer-master records)
 - **RDL**: Dental laboratory AR system with a 120-record procedure catalog, 60 populated customer records, and 11,638 invoice records
 - **Payroll Suite**: 4 per-client deployments of one shared payroll engine (2,600-3,000 lines each)
+- **PPC** (paper only): 1989 scans of a QuickBASIC condenser-performance monitor built with Plant Performance Company of Knoxville for Dayton Power & Light — source printouts, design notes, J. M. Stuart Station log sheets, and the vendor brochure
 
 The applications use fixed-length random-access records, companion indexes, multi-module designs, and extensive reporting. Some documentation calls this "ISAM"; the source inspected here primarily shows native BASIC `OPEN ... FOR RANDOM` access plus application-managed index files, not use of the VBDOS Professional ISAM API. The archive includes historical source and executables alongside later portability, demo, and anonymization work; it is not a byte-for-byte untouched original.
 
