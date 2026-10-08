@@ -61,7 +61,7 @@ These systems held real customer and employee data. The browser demos use determ
 - ~6,800 lines of application code
 - **Significance**: Demonstrates manufacturing-specific logic (job costing, recipes) in a DOS system
 
-**MPC - McKenry Produce Company** (Started 1990, active 1990-2001)
+**MPC - McKenry Produce Company** (Started 1989, active 1989-2004; first invoices June 1989)
 - Full accounting system: GL, AP, AR (6 sub-modules), Financial Statements, Payroll, Inventory
 - ~10,900 lines of application code
 - **Preserved data metrics**: 523 customer slots (410 populated) and 99 employee slots (51 populated)
@@ -497,7 +497,7 @@ dad/
 | Project | Type | Lines | Modules | Era |
 |---------|------|-------|---------|-----|
 | PFC | Full ERP | ~6,800 | 12 | 1988-1999 |
-| MPC | Full Acct | ~10,900 | 9 | 1990-2001 |
+| MPC | Full Acct | ~10,900 | 9 | 1989-2004 |
 | FOG | Rent-to-Own | ~10,300 | 36 files | Mid-1990s |
 | MCS | Subset | ~2,800 | 4 | 1991-1999 |
 | BAJ | Payroll | ~2,600 | 3 | 1991-1999 |
@@ -537,7 +537,7 @@ For the browser demo, use the command at the top of this README. For local DOS d
 | 1988-1992 | Initial PFC development |
 | 1991-1995 | BAJ, HBS, IMM payroll systems |
 | 1991-1999 | MCS accounting subset |
-| 1990-2001 | MPC full system |
+| 1989-2004 | MPC full system |
 | Mid-1990s | FOG rent-to-own system |
 | 1999 | CNB converter utility |
 | 2024 | Git repository creation |

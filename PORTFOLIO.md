@@ -23,7 +23,7 @@ A single developer's comprehensive business software suite built in Visual Basic
 ---
 
 ### MPC - McKenry Produce Company
-**Era:** 1990-2001 | **Status:** Production system
+**Era:** 1989-2004 | **Status:** Production system
 **Size:** ~10,900 lines | **Modules:** 9
 **Preserved data:** 523 customer slots / 410 populated; 99 employee slots / 51 populated
 
@@ -38,7 +38,7 @@ A single developer's comprehensive business software suite built in Visual Basic
   - ARI: Initialization
 - Financial Statements, Payroll, Inventory
 
-**Significance:** Longest-lived system (actively used 1990-2001); most mature AR implementation with 6 dedicated modules.
+**Significance:** Longest-lived system (actively used 1989-2004); most mature AR implementation with 6 dedicated modules.
 
 **Try it:** [Run in Browser](web/index.html) | Browse source: [MPC/](MPC/)
 
