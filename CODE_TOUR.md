@@ -6,7 +6,7 @@ This archive is most interesting when treated as evidence of how one programmer 
 
 Start with [`mDayOpt`](FOG/SYSTEM/OPT.BAS#L112). It is a complete operational close, not a date rollover. Before closing, it validates every inventory code. It posts petty cash, computes depreciation asset by asset, advances month/year/lifetime counters for idle, rented, awaiting-service, in-service, awaiting-return, and loaner states, updates store activity totals, prints the cash journal, activity journal, delinquency sheet, and transaction log, then clears the day's transaction files.
 
-The depreciation expression at [FOG/SYSTEM/OPT.BAS:140](FOG/SYSTEM/OPT.BAS#L140) is especially revealing. It implements a declining allocation across an asset's configured life, caps accumulated depreciation at purchase price, and immediately feeds the result into both inventory history and store activity totals. This is the kind of business rule that generic software rarely captures without customization.
+The depreciation expression at [FOG/SYSTEM/OPT.BAS:140](FOG/SYSTEM/OPT.BAS#L140) is especially revealing. It implements sum-of-the-years'-digits depreciation computed per day, in closed form, across an asset's configured life in days, caps accumulated depreciation at purchase price, and immediately feeds the result into both inventory history and store activity totals. This is the kind of business rule that generic software rarely captures without customization.
 
 Opinionated verdict: FOG is the work's best memorial. It is not merely a rental screen in front of accounting tables. It models the daily physics of a rent-to-own business.
 
