@@ -548,7 +548,7 @@ These applications were developed for specific companies:
 - Processed Foods Corporation, a Knoxville food manufacturer (PFC)
 - McKenry Produce Company, a Knoxville poultry business (MPC, MCS)
 - Rogers' Dental Laboratory, Athens TN (RDL)
-- A rent-to-own home-furnishings store in Greeneville (FOG)
+- F.O.G. Enterprises of Harriman, parent of E-Z Rentals and other rent-to-own stores (FOG)
 - Payroll-bureau clients, not individually identified here (BAJ, HBS, IMM)
 
 The VBASIC development environment is:

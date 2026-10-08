@@ -2,7 +2,7 @@
 
 ## Overview
 
-FOG is a **comprehensive rent-to-own and inventory management system** with integrated accounting capabilities. Unlike the other accounting-focused projects in this repository, FOG is designed specifically for **rent-to-own home-furnishings businesses** managing rental-purchase agreements, inventory tracking, and customer accounts. Its books in this archive are for a family store, "Home Rentals," of Greeneville, Tennessee.
+FOG is a **comprehensive rent-to-own and inventory management system** with integrated accounting capabilities. Unlike the other accounting-focused projects in this repository, FOG is designed specifically for **rent-to-own home-furnishings businesses** managing rental-purchase agreements, inventory tracking, and customer accounts. It was written for F.O.G. Enterprises of Harriman, Tennessee, parent company of E-Z Rentals and other rent-to-own stores; the books in this archive are one of those stores, "Home Rentals," of Greeneville, Tennessee.
 
 **This is a distinct program** - not a subset of the accounting systems.
 
