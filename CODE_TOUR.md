@@ -18,7 +18,7 @@ Those two-letter codes are compact event history. The source shows an implicit s
 
 ## 3. It Built Its Own Indexed Record Discipline
 
-The applications do not appear to use Microsoft's Professional ISAM API. They use BASIC random files plus explicit companion indexes. FOG opens master, customer, agreement, receipt, inventory, serial-number, and activity files on fixed channel numbers in [`OpenFiles`](FOG/SYSTEM/RTO.BAS#L572). Lookups such as [`FindPas`](FOG/SYSTEM/RTO.BAS#L521), `FindPrc`, `FindSer`, and `FindZip` are handwritten binary searches over sorted fixed-width records. Rebuild operations invoke `SORTF` or `RPSORT`, then replace old index files.
+The store programs use BASIC random files plus explicit companion indexes. Only FOG's head-office programs use Microsoft's ISAM engine, where they need several keys on one table: see `CREATEINDEX` and `SEEKEQ` in [FOG/OFFICE/RTS.BAS](FOG/OFFICE/RTS.BAS). At the store, FOG opens master, customer, agreement, receipt, inventory, serial-number, and activity files on fixed channel numbers in [`OpenFiles`](FOG/SYSTEM/RTO.BAS#L572). Lookups such as [`FindPas`](FOG/SYSTEM/RTO.BAS#L521), `FindPrc`, `FindSer`, and `FindZip` are handwritten binary searches over sorted fixed-width records. A new record is appended, then the program closes its files, shells out to `SORTF` or `RPSORT` to sort the whole index again, and swaps the new one in. Reads are fast, and a store adding a few customers a day never notices the cost of a write.
 
 MPC adds record-level locking around accounting posts. The sales path in [MPC/SYSTEM/ARP.BAS:978](MPC/SYSTEM/ARP.BAS#L978) locks and updates cash, receivables, inventory, cost of goods, sales revenue, other revenue, and sales-tax accounts one record at a time. The payroll path does the same for payroll expense, tax liabilities, insurance, deductions, and cash in [MPC/SYSTEM/PR.BAS:79](MPC/SYSTEM/PR.BAS#L79).
 
@@ -55,6 +55,15 @@ The screen libraries are a second compiled resource layer. Menus and forms are l
 The code is full of fixed file numbers, magic ledger record numbers, printer escape sequences, hard-coded screen coordinates, external sort commands, floppy-disk backup, PCPlus pager invocation, and direct deletion/rename recovery sequences. Those are not embarrassments to edit out of the memorial. They are the deployment environment made visible.
 
 The accurate claim is strong enough: one programmer repeatedly converted the procedures of small and mid-sized businesses into software that combined data entry, accounting, reports, security, maintenance, backup, and hardware control. The archive matters because the full stack survives, not because it needs to be compared upward to the largest enterprise packages of its era.
+
+## 9. Smaller Things Worth Opening
+
+- **Inventory moved between stores by floppy.** The sending store marks an item in transit, writes its full record to the disk, and prints a manifest with lines for the driver and the manager to sign. The receiving store matches the serial number before accepting it. See [FOG/SYSTEM/INV.BAS:1233](FOG/SYSTEM/INV.BAS#L1233).
+- **Early payout and damage waiver are written out as rules.** A payout is discounted to 80, 70 or 60 percent depending on the agreement's length. The waiver is 5 percent of rent, with a minimum. See [FOG/SYSTEM/RCT.BAS:401](FOG/SYSTEM/RCT.BAS#L401).
+- **Tax tables were typed into the source each January.** The Social Security wage limit dates each copy: $60,600 in MCS, $72,600 in FOG, $87,900 in MPC. The W-2 routines still cap wages at the 1995 limit.
+- **Each check corrects the last one's rounding.** `SocSecTax` adjusts by a cent whenever the year's total drifts from the exact rate. See [MPC/SYSTEM/PR.BAS:1868](MPC/SYSTEM/PR.BAS#L1868).
+- **Dates had four-digit years from the start,** with his own day-number library in [LIB/DATEFN.BAS](LIB/DATEFN.BAS). One exception is MPC's sales-invoice index, which is keyed on two-digit years.
+- **Checks print on a dot-matrix printer by column,** with the amount in words and the address placed for a window envelope. See [MPC/SYSTEM/PR.BAS:125](MPC/SYSTEM/PR.BAS#L125).
 
 ## Binary-format source and the `.TXT.BAS` siblings
 

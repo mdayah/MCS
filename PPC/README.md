@@ -89,7 +89,9 @@ That condenser block is the input the module was built to compute from. Its two-
 The November notes plan the operator interface around that engine: a windowed, menu-driven
 shell with an Alt-menu bar (ACCEPT, DELETE, CLEAR, PREV, NEXT, GOTO, FILE, WINDOWS, CALC,
 EXIT), a data-entry screen, and pop-up views for trends, a spreadsheet grid of readings over
-time, reports and a heat-rate process diagram.
+time, reports and a heat-rate process diagram. The November 8 flowchart spells out the menus:
+FILE updates or retrieves a named set by range, WINDOWS switches between views, and the trend
+screen has its own bar for axes, data and names.
 
 ## Whose Work
 
