@@ -31,7 +31,7 @@ The applications use fixed-length random-access records, companion indexes, mult
 
 ### The Era (1988-2006)
 
-When this work began in 1988, the DOS BASIC compilers available were **QuickBASIC 4.5** and **Turbo BASIC**. VB DOS wouldn't be released until September 1992. Enterprise accounting software was dominated by:
+When this work began in 1988, the DOS BASIC compilers available were **QuickBASIC 4.0** and **Turbo BASIC**. The oldest file here, from July 5, 1988, was saved by 4.0, and later ones by 4.5. VB DOS wouldn't be released until September 1992. Enterprise accounting software was dominated by:
 - **COBOL** on mainframes (IBM, Burroughs)
 - **SAP R/2** (mainframe-based, then SAP R/3 launches 1992)
 - **dBASE/Clipper** (Clipper dominated xBase market 1985-1992, valued at $190 million when sold to Computer Associates)

@@ -28,6 +28,10 @@ Integrated accounting packages for companies of roughly 50 to 500 employees, pri
 
 **Clipper** (Nantucket, then Computer Associates from 1992) was the dominant xBase compiler from 1985 to 1992, generating standalone DOS executables that needed no runtime and building millions of accounting, inventory, banking, and insurance applications. Nantucket's sale of Clipper to Computer Associates for $190 million indicates an xBase market worth hundreds of millions. **dBASE** III (1984) and IV (1988) were the pioneering database platform of the 1980s, later ceding compiled applications to Clipper and relational work to SQL systems.
 
+### Where These Systems Fit
+
+A business in the 1990s could buy a package for a few thousand dollars that knew accounting but not its trade, or hire a team to fit an enterprise system at a hundred times the price or more. These programs sat in the gap. Each kept the same core of ledgers and payroll and added what one trade needed: batch recipes and job costing for a food plant, six receivables programs for a produce wholesaler, multi-store rental agreements for rent-to-own shops, and a price list of more than 180 procedures for a dental lab. QuickBooks arrived in 1992 at $99 with neither inventory nor payroll. PFC's payroll screens date from 1990 and its inventory screens from June 1992.
+
 ---
 
 ## Feature Comparison
